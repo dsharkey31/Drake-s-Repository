@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudySpot: find a place to study</title>
+  <link rel="stylesheet" href="project 4.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 class="logo">StudySpot</h1>
+    <nav class="tabs" role="tablist" aria-label="Main sections">
+      <button class="tab is-active" role="tab" data-tab="browse" aria-selected="true">Browse</button>
+      <button class="tab" role="tab" data-tab="saved" aria-selected="false">
+        Saved <span id="saved-count" class="badge">0</span>
+      </button>
+      <button class="tab" role="tab" data-tab="add" aria-selected="false">Add a spot</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="tab-browse" class="panel">
+      <h2>Find a place to study</h2>
+
+      <div id="filters" class="filters">
+        <label class="field">
+          <span>Search by name or building</span>
+          <input type="text" id="search-input" placeholder="Try &quot;library&quot;">
+        </label>
+
+        <fieldset class="field">
+          <legend>Noise level</legend>
+          <label><input type="radio" name="noise" value="any" checked> Any</label>
+          <label><input type="radio" name="noise" value="silent"> Silent</label>
+          <label><input type="radio" name="noise" value="quiet"> Quiet</label>
+          <label><input type="radio" name="noise" value="social"> Social</label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Must have</legend>
+          <label><input type="checkbox" id="filter-outlets"> Outlets</label>
+          <label><input type="checkbox" id="filter-whiteboards"> Whiteboards</label>
+          <label><input type="checkbox" id="filter-openLate"> Open late</label>
+        </fieldset>
+
+        <label class="field">
+          <span>Group size</span>
+          <select id="filter-capacity">
+            <option value="any">Any size</option>
+            <option value="small">Solo or small group (1-4)</option>
+            <option value="large">Large group (5+)</option>
+          </select>
+        </label>
+
+        <button type="button" id="reset-filters" class="btn btn-secondary">Reset filters</button>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <ul id="results" class="card-list"></ul>
+    </section>
+
+    <section id="tab-saved" class="panel" hidden>
+      <h2>Your saved spots</h2>
+      <ul id="saved-list" class="card-list"></ul>
+    </section>
+
+    <section id="tab-add" class="panel" hidden>
+      <h2>Add a spot</h2>
+      <form id="add-form" class="filters">
+        <label class="field">
+          <span>Spot name</span>
+          <input type="text" id="new-name" required>
+        </label>
+        <label class="field">
+          <span>Building</span>
+          <input type="text" id="new-building" required>
+        </label>
+        <label class="field">
+          <span>Noise level</span>
+          <select id="new-noise">
+            <option value="silent">Silent</option>
+            <option value="quiet" selected>Quiet</option>
+            <option value="social">Social</option>
+          </select>
+        </label>
+        <fieldset class="field">
+          <legend>Features</legend>
+          <label><input type="checkbox" id="new-outlets"> Outlets</label>
+          <label><input type="checkbox" id="new-whiteboards"> Whiteboards</label>
+          <label><input type="checkbox" id="new-openLate"> Open late</label>
+        </fieldset>
+        <button type="submit" class="btn">Add spot</button>
+        <p id="add-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>StudySpot CS 111 Project by Drake Sharkey
+    </p>
+  </footer>
+
+  <script src="project 4.js"></script>
+</body>
+</html>
